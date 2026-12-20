@@ -8,9 +8,17 @@ ENTRY = (
 )
 
 
+def guard_fridge_grumble(text: str) -> str:
+    """The fridge gets one cold line, never a whole midnight monologue."""
+    cleaned = " ".join(text.split())
+    if not 1 <= len(cleaned) <= 139:
+        raise ValueError(f"fridge line is {len(cleaned)} characters, cap is 139")
+    return cleaned
+
+
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    line = ENTRY.strip()
+    line = guard_fridge_grumble(ENTRY)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(line + "\n")
     print(line)
